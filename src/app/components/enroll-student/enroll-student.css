@@ -1,0 +1,92 @@
+
+.enroll-card {
+  background: #ffffff;
+  padding: 30px;
+  border-radius: 12px;
+  max-width: 700px;      
+  box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+  margin: 30px auto;
+}
+
+.form-group {
+  margin-bottom: 18px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+  color: #0052cc;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+  transition: border 0.3s;
+}
+
+.form-group input:focus {
+  border-color: #00bfa5;
+  outline: none;
+}
+
+button {
+  padding: 10px 25px;
+  background-color: #0052cc;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+  background-color: #00bfa5;
+  transform: translateY(-2px);
+}
+
+.enrolled-list {
+  margin-top: 35px;
+}
+
+.enrolled-list table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+  font-size: 14px;
+}
+
+.enrolled-list th, .enrolled-list td {
+  border: 1px solid #ddd;
+  padding: 10px 12px;
+  text-align: left;
+}
+
+.enrolled-list th {
+  background-color: #0052cc;
+  color: white;
+}
+
+.enrolled-list tr:nth-child(even) {
+  background-color: #f4f7f9;
+}
+
+.enrolled-list tr:hover {
+  background-color: #e0f2ff;
+  transition: background-color 0.2s;
+}
+
+@media (max-width: 768px) {
+  .enroll-card {
+    padding: 20px;
+    max-width: 90%;
+  }
+
+  .enrolled-list table, .enrolled-list th, .enrolled-list td {
+    font-size: 12px;
+  }
+}

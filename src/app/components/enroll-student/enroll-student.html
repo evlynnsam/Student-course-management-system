@@ -1,0 +1,45 @@
+<h2 style="text-align: center; color: #0052cc;">Enroll Student</h2>
+
+<div class="enroll-card">
+
+  <form (ngSubmit)="enrollStudent()">
+
+    <div class="form-group">
+      <label>Student Name:</label>
+      <input type="text" [(ngModel)]="studentName" name="studentName" required>
+    </div>
+
+    <div class="form-group">
+      <label>Date of Birth:</label>
+      <input type="date" [(ngModel)]="studentDOB" name="studentDOB" required>
+    </div>
+
+    <div class="form-group">
+      <label>Phone Number:</label>
+      <input type="text" [(ngModel)]="studentPhone" name="studentPhone" required>
+    </div>
+
+    <div class="form-group">
+      <label>Address:</label>
+      <input type="text" [(ngModel)]="studentAddress" name="studentAddress" required>
+    </div>
+
+    <div class="form-group">
+      <label>Email:</label>
+      <input type="email" [(ngModel)]="studentEmail" name="studentEmail" required>
+    </div>
+
+    <div class="form-group">
+  <label>Course:</label>
+  <select [(ngModel)]="courseName" name="courseName" required>
+    <option value="" disabled selected>Select a course</option>
+    <option *ngFor="let course of courses" [value]="course.title">
+      {{ course.title }}
+    </option>
+  </select>
+</div>
+
+    <button type="submit">Enroll</button>
+  </form>
+
+</div>

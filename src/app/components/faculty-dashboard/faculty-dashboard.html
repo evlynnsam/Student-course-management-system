@@ -1,0 +1,72 @@
+<h2>Faculty Dashboard for {{ instructor }}</h2>
+<div *ngIf="myCoursesTitles.length">
+  <h3>Your Courses</h3>
+  <ul>
+    <li *ngFor="let c of myCoursesTitles">
+      {{ c }} – {{ courseCounts[c] || 0 }} student{{ courseCounts[c] === 1 ? '' : 's' }}
+    </li>
+  </ul>
+</div>
+
+<h3>Calendar / Deadlines</h3>
+<button class="btn btn-sm btn-outline-secondary mb-2" (click)="toggleCalendar()">
+  {{ showCalendar ? 'Hide' : 'Show' }} Calendar
+</button>
+<table class="deadline-table">
+  <thead>
+    <tr><th>Date</th><th>Note</th></tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let d of deadlines">
+      <td>{{ d.date | date:'dd-MM-yyyy' }}</td>
+      <td>{{ d.note }}</td>
+    </tr>
+  </tbody>
+</table>
+<form (ngSubmit)="submitDeadline()" class="mb-3">
+  <div class="form-group">
+    <input type="date" [(ngModel)]="newDeadline.date" name="date" required />
+    <input type="text" [(ngModel)]="newDeadline.note" name="note" placeholder="Note or task" required />
+    <button type="submit" class="btn btn-sm btn-primary">Add</button>
+  </div>
+</form>
+
+<div class="month-calendar" *ngIf="showCalendar">
+  <div class="month-header">
+    <button (click)="prevMonth()">&lt;</button>
+    <span>{{ monthNames[currentMonth] }} {{ currentYear }}</span>
+    <button (click)="nextMonth()">&gt;</button>
+  </div>
+  <div class="days-grid">
+    <div class="day-cell" *ngFor="let day of calendarDays" [class.has-note]="day.notes.length" (click)="dayClicked(day)">
+      <div class="day-number">{{ day.day }}</div>
+      <div class="day-notes" *ngIf="day.notes.length">
+        <small *ngFor="let n of day.notes">• {{ n }}</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th>Student Name</th>
+      <th>Email</th>
+      <th>Course</th>
+      <th>Grade</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let e of enrollments">
+      <td>{{ e.student.name }}</td>
+      <td>{{ e.student.email }}</td>
+      <td>{{ e.course }}</td>
+      <td [ngClass]="['grade-cell', e.grade ? 'grade-'+e.grade : '']">
+        <select [(ngModel)]="e.grade" (change)="updateGrade(e, e.grade || '')">
+          <option value="">--</option>
+          <option *ngFor="let g of ['A','B','C','D','E','F']" [value]="g">{{g}}</option>
+        </select>
+      </td>
+    </tr>
+  </tbody>
+</table>

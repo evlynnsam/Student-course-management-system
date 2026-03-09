@@ -1,0 +1,50 @@
+<h2>Admin Enrollment Dashboard</h2>
+
+<div class="filter">
+  <label for="instructorSelect">Select an instructor:</label>
+  <select id="instructorSelect" [(ngModel)]="selectedInstructor" (change)="applyFilter()">
+    <option value="" disabled selected>-- choose --</option>
+    <option *ngFor="let instr of instructors" [value]="instr">{{ instr }}</option>
+  </select>
+</div>
+
+
+<div *ngIf="!selectedInstructor" class="info">
+  Please choose an instructor to view enrolled students.
+</div>
+
+<div *ngIf="selectedInstructor">
+  <div *ngFor="let c of instructorCourses">
+    <h3>{{ c.title }}</h3>
+    <table class="table" *ngIf="courseStudentMap[c.title]?.length; else noStud">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Student Name</th>
+          <th>Email</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let e of courseStudentMap[c.title]">
+          <td>{{ e.student.id }}</td>
+          <td>{{ e.student.name }}</td>
+          <td>{{ e.student.email }}</td>
+          <td><button class="btn-sm btn-danger" (click)="promptDelete(e.student.id)">Delete</button></td>
+        </tr>
+      </tbody>
+    </table>
+    <ng-template #noStud>
+      <p>No students enrolled.</p>
+      <button (click)="goToEnroll(c.title)">Add student to {{ c.title }}</button>
+    </ng-template>
+  </div>
+</div>
+
+<!-- confirmation modal -->
+<div class="modal-backdrop" *ngIf="showConfirm">
+  <div class="modal">
+    <p>Are you sure you want to delete student ID {{ deletingId }}?</p>
+    <button class="btn btn-sm btn-danger" (click)="confirmDelete()">Yes, delete</button>
+    <button class="btn btn-sm btn-secondary" (click)="cancelDelete()">Cancel</button>
+  </div>
+</div>

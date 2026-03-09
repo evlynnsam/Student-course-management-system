@@ -1,0 +1,48 @@
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 6px 12px rgba(0,0,0,0.08);
+}
+
+.table th, .table td {
+  padding: 12px 15px;
+}
+
+.table th {
+  background-color: #0052cc;
+  color: white;
+  text-align: left;
+}
+
+.table tr:nth-child(even) {
+  background-color: #f4f7f9;
+}
+
+.table tr:hover {
+  background-color: #e0f7f5;
+}
+
+.search-input {
+  padding: 8px 12px;
+  margin-bottom: 15px;
+  width: 100%;
+  max-width: 300px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-sizing: border-box;
+  transition: border 0.3s;
+}
+
+.search-input:focus {
+  border-color: #00bfa5;
+  outline: none;
+}
+
+.table tr:hover {
+  background-color: #e0f7f5;
+  transition: background-color 0.3s;
+}

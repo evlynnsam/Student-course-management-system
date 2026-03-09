@@ -1,0 +1,24 @@
+<nav *ngIf="(role$ | async) !== 'none'">
+  <h2>Student Course System</h2>
+
+  <ng-container *ngIf="role$ | async as role">
+    <ng-container [ngSwitch]="role">
+      <ng-container *ngSwitchCase="'admin'">
+        <a routerLink="/admin">Admin Dashboard</a> |
+        <a routerLink="/students">Students</a> |
+        <a routerLink="/courses">Courses</a> |
+        <a routerLink="/enroll">Enroll Student</a> |
+        <a (click)="logout()" style="cursor:pointer">Logout</a>
+      </ng-container>
+      <ng-container *ngSwitchCase="'instructor'">
+        <a routerLink="/faculty/{{ (username$ | async) }}">My Courses</a> |
+        <a (click)="logout()" style="cursor:pointer">Logout</a>
+      </ng-container>
+      <ng-container *ngSwitchDefault>
+        <!-- no links when not logged in -->
+      </ng-container>
+    </ng-container>
+  </ng-container>
+</nav>
+
+<hr>

@@ -1,1 +1,76 @@
-/* You can add global styles to this file, and also import other style files */
+html, body {
+  height: 100%;
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #e0f7fa, #f4f7f9); /* soft gradient */
+  color: #333;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.content {
+  flex: 1;
+  max-width: 1200px;
+  margin: 20px auto;
+  padding: 20px;
+}
+
+nav {
+  background-color: #0052cc;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+nav h2 {
+  color: white;
+  margin: 0;
+  font-size: 22px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  margin: 0 10px;
+  font-weight: 600;
+  transition: color 0.3s;
+}
+
+nav a:hover {
+  color: #00bfa5;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  background-color: #0052cc;
+  color: white;
+  font-size: 14px;
+}
+
+form input {
+  padding: 5px;
+  width: 200px;
+}
+
+button {
+  padding: 6px 12px;
+  background-color: #1976d2;
+  color: white;
+  border: none;
+}
+
+.badge {
+  background-color: #00bfa5;
+  color: white;
+  border-radius: 12px;
+  padding: 3px 8px;
+  font-size: 12px;
+  margin-left: 6px;
+}

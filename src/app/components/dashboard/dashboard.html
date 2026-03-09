@@ -1,0 +1,32 @@
+<h1>Student Course Management Dashboard</h1>
+
+<div class="dashboard-container">
+
+  <div class="card">
+  <fa-icon [icon]="['fas', 'user-graduate']" size="2x"></fa-icon>
+  <h3>Total Students</h3>
+  <p>{{ totalStudents }}</p>
+</div>
+
+<div class="card">
+  <fa-icon [icon]="['fas', 'book']" size="2x"></fa-icon>
+  <h3>Total Courses</h3>
+  <p>{{ totalCourses }}</p>
+</div>
+
+<div class="card chart-card">
+  <h3>Students per Course</h3>
+  <canvas #courseChart width="200" height="200"></canvas>
+</div>
+
+<div class="card top-courses-card">
+  <h3>Top Courses</h3>
+  <ul>
+    <li *ngFor="let item of topCourses">{{ item.course }} ({{ item.count }})</li>
+  </ul>
+</div>
+
+
+<p class="welcome">
+Welcome to the Student Course Enrollment System. Use the navigation bar to manage students, courses, and enrollments.
+</p>

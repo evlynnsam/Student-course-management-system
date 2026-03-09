@@ -1,0 +1,72 @@
+.dashboard-container {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+}
+
+.card {
+  background: #ffffff; 
+  border-radius: 12px;
+  padding: 25px;
+  width: 220px;
+  text-align: center;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card fa-icon {
+  color: #00bfa5;
+  margin-bottom: 10px;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  color: #0052cc;
+}
+
+.card p {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.welcome {
+  margin-top: 30px;
+  font-size: 16px;
+}
+
+.recent-enrollments {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 30px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+.recent-enrollments h2 {
+  color: #0052cc;
+  margin-bottom: 15px;
+}
+
+.recent-enrollments li {
+  padding: 8px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.recent-enrollments li:last-child {
+  border-bottom: none;
+}
+
+.badge {
+  background-color: #00bfa5;
+  color: white;
+  border-radius: 12px;
+  padding: 3px 8px;
+  font-size: 12px;
+  margin-left: 6px;
+}
